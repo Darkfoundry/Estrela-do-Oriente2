@@ -1,0 +1,496 @@
+index.html
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Funerária Estrela do Oriente — Logística Sensível</title>
+  <meta name="description" content="Translado internacional com discrição, conformidade e segurança. Atendimento sob consulta." />
+
+  <style>
+    :root{
+      --bg:#07060a;
+      --panel:#0f0d14;
+      --panel2:#12101a;
+      --text:#f5f1e6;
+      --muted:rgba(245,241,230,.70);
+      --line:rgba(245,241,230,.12);
+      --gold:#d4af37;
+      --gold2:#f2d27a;
+      --shadow: 0 18px 55px rgba(0,0,0,.55);
+      --radius:18px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 18% -10%, rgba(212,175,55,.14), transparent 60%),
+        radial-gradient(1000px 600px at 90% 8%, rgba(242,210,122,.10), transparent 60%),
+        radial-gradient(900px 700px at 50% 115%, rgba(120,72,180,.08), transparent 62%),
+        linear-gradient(180deg, #05040a 0%, #080712 55%, #05040a 100%);
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:1100px; margin:0 auto; padding:26px 18px 52px;}
+
+    /* Header */
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding:18px 20px;
+      border-radius:var(--radius);
+      border:1px solid var(--line);
+      background: linear-gradient(135deg, rgba(15,13,20,.90), rgba(18,16,26,.65));
+      backdrop-filter: blur(10px);
+      box-shadow:var(--shadow);
+      position:sticky; top:14px; z-index:20;
+    }
+    @media (max-width: 920px){
+      header{position:relative; top:auto}
+    }
+
+    .brand{display:flex; align-items:center; gap:12px; min-width:260px;}
+    .seal{
+      width:46px; height:46px; border-radius:14px;
+      border:1px solid rgba(212,175,55,.25);
+      background:
+        radial-gradient(circle at 30% 30%, rgba(242,210,122,.85), rgba(242,210,122,.10) 58%, transparent 60%),
+        radial-gradient(circle at 70% 70%, rgba(212,175,55,.85), rgba(212,175,55,.10) 58%, transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      box-shadow: 0 10px 25px rgba(0,0,0,.45);
+    }
+    .brand h1{
+      margin:0;
+      font-size:13px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+    }
+    .brand p{
+      margin:6px 0 0;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    .tabs{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;}
+    .tab{
+      border:1px solid rgba(212,175,55,.22);
+      background:rgba(255,255,255,.02);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:999px;
+      font-weight:800;
+      font-size:12px;
+      letter-spacing:.04em;
+      cursor:pointer;
+      display:inline-flex; gap:8px; align-items:center;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      user-select:none;
+    }
+    .tab:hover{transform:translateY(-1px); background:rgba(255,255,255,.04)}
+    .tab[aria-selected="true"]{
+      background: rgba(212,175,55,.12);
+      border-color: rgba(212,175,55,.38);
+      box-shadow: 0 0 0 3px rgba(212,175,55,.10);
+    }
+    .dot{width:8px; height:8px; border-radius:999px; background:rgba(245,241,230,.45)}
+    .tab[aria-selected="true"] .dot{background:var(--gold2)}
+
+    /* Layout */
+    .hero{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){ .hero{grid-template-columns:1fr} }
+
+    .panel{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(15,13,20,.80), rgba(18,16,26,.55));
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .panel .p{padding:20px 20px}
+    .kicker{
+      font-size:12px;
+      color:rgba(242,210,122,.85);
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      margin:0 0 10px;
+    }
+    .title{
+      margin:0 0 12px;
+      font-size:30px;
+      line-height:1.08;
+      letter-spacing:.01em;
+    }
+    .subtitle{
+      margin:0;
+      color:rgba(245,241,230,.88);
+      line-height:1.6;
+      max-width:62ch;
+    }
+
+    .ctaRow{display:flex; gap:10px; margin-top:18px; flex-wrap:wrap}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:8px;
+      padding:11px 14px;
+      border-radius:14px;
+      font-weight:900;
+      font-size:13px;
+      letter-spacing:.02em;
+      border:1px solid rgba(245,241,230,.12);
+      background:rgba(255,255,255,.03);
+      cursor:pointer; user-select:none;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .btn:hover{transform:translateY(-1px); background:rgba(255,255,255,.06)}
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(212,175,55,.18), rgba(242,210,122,.10));
+      border-color: rgba(212,175,55,.36);
+    }
+    .btn.ghost{
+      background: rgba(255,255,255,.02);
+      border-color: rgba(245,241,230,.12);
+    }
+
+    .mini{display:grid; gap:10px; padding:18px;}
+    .pill{
+      border:1px solid rgba(245,241,230,.12);
+      background:rgba(255,255,255,.03);
+      border-radius:16px;
+      padding:12px 12px;
+    }
+    .pill b{
+      display:block;
+      font-size:12px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:rgba(242,210,122,.90);
+    }
+    .pill span{
+      display:block;
+      margin-top:7px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.45;
+    }
+
+    .grid{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 920px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      border:1px solid rgba(245,241,230,.12);
+      background: linear-gradient(180deg, rgba(15,13,20,.70), rgba(18,16,26,.50));
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:16px;
+    }
+    .card h3{
+      margin:0 0 8px;
+      font-size:16px;
+      letter-spacing:.01em;
+    }
+    .card p{margin:0; color:var(--muted); line-height:1.6; font-size:14px}
+
+    .list{margin:12px 0 0; padding:0; list-style:none; display:grid; gap:8px}
+    .list li{
+      border:1px dashed rgba(212,175,55,.22);
+      padding:10px 10px;
+      border-radius:16px;
+      display:flex; gap:10px; align-items:flex-start;
+      color:rgba(245,241,230,.92);
+      background: rgba(255,255,255,.02);
+    }
+    .badge{
+      font-size:11px; font-weight:900; letter-spacing:.16em; text-transform:uppercase;
+      padding:6px 8px; border-radius:999px;
+      border:1px solid rgba(212,175,55,.30);
+      background: rgba(212,175,55,.10);
+      white-space:nowrap;
+      color:rgba(242,210,122,.95);
+    }
+    .quiet{
+      margin-top:14px;
+      font-size:12px;
+      color:rgba(245,241,230,.78);
+      border-left:3px solid rgba(212,175,55,.40);
+      padding:10px 12px;
+      background: rgba(255,255,255,.02);
+      border-radius:16px;
+    }
+
+    footer{
+      margin-top:18px;
+      padding:14px 18px;
+      color:rgba(245,241,230,.70);
+      border:1px solid rgba(245,241,230,.12);
+      border-radius:var(--radius);
+      background: rgba(255,255,255,.02);
+      box-shadow:var(--shadow);
+      font-size:12px;
+      display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .contact{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    }
+    .contact code{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size:12px;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid rgba(212,175,55,.22);
+      background: rgba(255,255,255,.02);
+      color: rgba(245,241,230,.88);
+    }
+
+    /* sections */
+    section[data-audience]{display:none}
+    section[data-audience].active{display:block}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="seal" aria-hidden="true"></div>
+        <div>
+          <h1>Funerária Estrela do Oriente</h1>
+          <p>Logística sensível • translado internacional • discrição</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Seleção de público">
+        <button class="tab" role="tab" id="tab-mortal" aria-selected="true" aria-controls="mortal">
+          <span class="dot" aria-hidden="true"></span> Público Mortal
+        </button>
+        <button class="tab" role="tab" id="tab-night" aria-selected="false" aria-controls="night">
+          <span class="dot" aria-hidden="true"></span> A Noite
+        </button>
+      </div>
+    </header>
+
+    <!-- MORTAL -->
+    <section id="mortal" data-audience="mortal" class="active">
+      <div class="hero">
+        <div class="panel">
+          <div class="p">
+            <p class="kicker">Translado premium com confidencialidade</p>
+            <h2 class="title">Transporte internacional com protocolo de silêncio, respeito e precisão.</h2>
+            <p class="subtitle">
+              Operação voltada a casos que exigem <b>discrição</b>, <b>documentação completa</b> e <b>segurança</b>.
+              Atendimento sob consulta, com processos padronizados e acesso controlado.
+            </p>
+
+            <div class="ctaRow">
+              <button class="btn primary" type="button" onclick="alert('Atendimento reservado. Use os contatos no rodapé (telefone/e-mail) ou substitua por link de WhatsApp.')">
+                Solicitar atendimento reservado
+              </button>
+              <button class="btn ghost" type="button" onclick="document.getElementById('mortal-benefits').scrollIntoView({behavior:'smooth'})">
+                Benefícios
+              </button>
+              <button class="btn ghost" type="button" onclick="document.getElementById('mortal-protocols').scrollIntoView({behavior:'smooth'})">
+                Protocolos
+              </button>
+            </div>
+
+            <div class="quiet">
+              <b>Compromisso:</b> confidencialidade por padrão. Informação circula apenas no nível necessário.
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="mini">
+            <div class="pill">
+              <b>Atendimento</b>
+              <span>Janela 24/7 sob agendamento e validação prévia do caso.</span>
+            </div>
+            <div class="pill">
+              <b>Sigilo</b>
+              <span>Equipe mínima, fluxo reservado, comunicação direta e segura.</span>
+            </div>
+            <div class="pill">
+              <b>Conformidade</b>
+              <span>Organização consular e sanitária, com rastreio operacional controlado.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" id="mortal-benefits">
+        <div class="card">
+          <h3>Benefícios principais</h3>
+          <p>Serviços desenhados para reduzir exposição e garantir previsibilidade.</p>
+          <ul class="list">
+            <li><span class="badge">Sigilo</span><div>Tratamento reservado do início ao fim, com controle rígido de acesso e de informação.</div></li>
+            <li><span class="badge">Agilidade</span><div>Processos padronizados que evitam ruído e minimizam tempo de trânsito.</div></li>
+            <li><span class="badge">Segurança</span><div>Rotinas operacionais definidas e gestão de risco em etapas sensíveis.</div></li>
+          </ul>
+        </div>
+
+        <div class="card" id="mortal-protocols">
+          <h3>Protocolos de segurança</h3>
+          <p>Regras simples, executadas com rigor.</p>
+          <ul class="list">
+            <li><span class="badge">Acesso</span><div>Entrada somente por agendamento e verificação prévia do solicitante.</div></li>
+            <li><span class="badge">Equipe</span><div>Equipe enxuta, funções segregadas, sem repasses desnecessários.</div></li>
+            <li><span class="badge">Documentos</span><div>Validação e assinatura antes de qualquer movimentação operacional.</div></li>
+            <li><span class="badge">Rota</span><div>Roteiro operacional definido e comunicação direta com o responsável.</div></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Serviços</h3>
+          <p>Catálogo objetivo para situações sensíveis.</p>
+          <ul class="list">
+            <li><span class="badge">Aéreo</span><div>Translado nacional e internacional com acompanhamento operacional.</div></li>
+            <li><span class="badge">Documental</span><div>Organização consular e sanitária, traduções e validações.</div></li>
+            <li><span class="badge">Privacidade</span><div>Atendimento fora do horário comercial mediante consulta.</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <footer>
+        <div>© Funerária Estrela do Oriente — Operação privada.</div>
+        <div class="contact">
+          <span>Contato:</span>
+          <code>+55 (31) 98842-1739</code>
+          <code>atendimento@estrelaoriente-logistica.com</code>
+        </div>
+      </footer>
+    </section>
+
+    <!-- NOITE -->
+    <section id="night" data-audience="night">
+      <div class="hero">
+        <div class="panel">
+          <div class="p">
+            <p class="kicker">Infraestrutura de movimentação segura</p>
+            <h2 class="title">Quando a Noite exige silêncio, existe um caminho.</h2>
+            <p class="subtitle">
+              Canal de deslocamento e remessa para casos de alta sensibilidade.
+              <b>Previsibilidade, discrição e continuidade.</b>
+            </p>
+
+            <div class="ctaRow">
+              <button class="btn primary" type="button" onclick="alert('Contato: via intermediário validado. Use os dados no rodapé apenas como fachada.')">
+                Solicitar via intermediário
+              </button>
+              <button class="btn ghost" type="button" onclick="document.getElementById('night-guarantees').scrollIntoView({behavior:'smooth'})">
+                Garantias
+              </button>
+              <button class="btn ghost" type="button" onclick="document.getElementById('night-protocols').scrollIntoView({behavior:'smooth'})">
+                Protocolo
+              </button>
+            </div>
+
+            <div class="quiet">
+              <b>Regra:</b> pouca pergunta, muita execução. O risco é comunicado antes — nunca depois.
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="mini">
+            <div class="pill">
+              <b>Movimentação</b>
+              <span>Rotas previsíveis, equipes consistentes, prioridade discreta.</span>
+            </div>
+            <div class="pill">
+              <b>Blindagem</b>
+              <span>Redução de interferência e aviso prévio de ruído institucional.</span>
+            </div>
+            <div class="pill">
+              <b>Continuidade</b>
+              <span>Planos de contingência para mudanças súbitas de cenário.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" id="night-guarantees">
+        <div class="card">
+          <h3>Garantias oferecidas</h3>
+          <p>O serviço existe para ser usado sem improviso.</p>
+          <ul class="list">
+            <li><span class="badge">Lacração</span><div>Integridade preservada. A abertura não faz parte do procedimento.</div></li>
+            <li><span class="badge">Previsão</span><div>Ruídos comunicados antes da janela operacional.</div></li>
+            <li><span class="badge">Prioridade</span><div>Manuseio consistente e fluxo controlado.</div></li>
+          </ul>
+        </div>
+
+        <div class="card" id="night-protocols">
+          <h3>Protocolo da Noite</h3>
+          <p>Regras curtas. Zero “talvez”.</p>
+          <ul class="list">
+            <li><span class="badge">Acesso</span><div>Solicitação apenas por intermediário validado. Sem contato direto desnecessário.</div></li>
+            <li><span class="badge">Janela</span><div>Janelas operacionais definidas. Atrasos não existem sem aviso prévio.</div></li>
+            <li><span class="badge">Conteúdo</span><div>O conteúdo é declarado no nível acordado. O resto permanece não dito.</div></li>
+            <li><span class="badge">Contingência</span><div>Se houver ruído, a operação pausa. Retomada apenas com sinal verde.</div></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Aplicações típicas</h3>
+          <p>O que se move com segurança é o que permanece em jogo.</p>
+          <ul class="list">
+            <li><span class="badge">Deslocamento</span><div>Indivíduos em repouso prolongado, com integridade preservada.</div></li>
+            <li><span class="badge">Remessa</span><div>Objetos sensíveis e carga especial sob controle logístico.</div></li>
+            <li><span class="badge">Evacuação</span><div>Saída emergencial de domínio sob cenário de risco.</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <footer>
+        <div>© Funerária Estrela do Oriente — Infraestrutura privada.</div>
+        <div class="contact">
+          <span>Canal (fachada):</span>
+          <code>+55 (31) 98842-1739</code>
+          <code>atendimento@estrelaoriente-logistica.com</code>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    const tabMortal = document.getElementById('tab-mortal');
+    const tabNight  = document.getElementById('tab-night');
+    const secMortal = document.getElementById('mortal');
+    const secNight  = document.getElementById('night');
+
+    function setAudience(audience){
+      const isMortal = audience === 'mortal';
+      tabMortal.setAttribute('aria-selected', String(isMortal));
+      tabNight.setAttribute('aria-selected', String(!isMortal));
+      secMortal.classList.toggle('active', isMortal);
+      secNight.classList.toggle('active', !isMortal);
+      // Scroll to top-ish on switch to feel like a page change
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    tabMortal.addEventListener('click', () => setAudience('mortal'));
+    tabNight.addEventListener('click',  () => setAudience('night'));
+
+    // Keyboard
+    [tabMortal, tabNight].forEach(btn => {
+      btn.addEventListener('keydown', (e) => {
+        if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
+          e.preventDefault();
+          setAudience(btn === tabMortal ? 'night' : 'mortal');
+          (btn === tabMortal ? tabNight : tabMortal).focus();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
